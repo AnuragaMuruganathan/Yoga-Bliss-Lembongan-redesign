@@ -1,0 +1,165 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-ground: #f9f9f7;
+  --color-sand: #eeece8;
+  --color-ink: #1f2427;
+  --color-muted: #555d61;
+  --color-mint: #6dc7af;
+  --color-mint-soft: #d9f0e9;
+  --color-mint-deep: #226654;
+  --color-night: #23292c;
+
+  --font-display: var(--font-bodoni), 'Bodoni Moda', Didot, serif;
+  --font-sans: var(--font-raleway), 'Raleway', system-ui, sans-serif;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+:root {
+  --gutter: clamp(1rem, 2.2vw, 2rem);
+  --section-y: clamp(3rem, 5.2vw, 4.75rem);
+  --header-h: 4.5rem;
+  --container: 1600px;
+
+  /* Five type steps for the whole site */
+  --step-monument: clamp(4.25rem, 20.5vw, 22rem);
+  --step-display: clamp(2.75rem, 7.2vw, 7.5rem);
+  --step-h2: clamp(1.75rem, 3.1vw, 2.75rem);
+  --step-lead: clamp(1.3rem, 2vw, 1.875rem);
+  --step-small: 0.875rem;
+}
+
+@layer base {
+  html {
+    overflow-x: clip;
+    scroll-padding-top: calc(var(--header-h) + 1rem);
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    background: var(--color-ground);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    font-feature-settings: 'lnum' 1;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--color-mint); color: var(--color-ink); }
+  :focus-visible { outline: 2px solid var(--color-mint-deep); outline-offset: 3px; }
+  .bg-night :focus-visible, .bg-mint :focus-visible { outline-color: var(--color-ground); }
+  .bg-mint .btn:focus-visible { outline-color: var(--color-ink); }
+  img { user-select: none; }
+  a, button, summary, label, [role='button'] { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+}
+
+@layer components {
+  /* Content caps at --container on very wide screens; backgrounds still run full bleed */
+  .wrap { padding-inline: max(var(--gutter), calc((100% - var(--container)) / 2)); }
+  .section { padding-block: var(--section-y); }
+
+  /* The logo lockup as type: YOGA in Bodoni, BLISS in hairline Raleway */
+  .lock-yoga { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.035em; line-height: 0.82; text-transform: uppercase; }
+  .lock-bliss { font-family: var(--font-sans); font-weight: 200; letter-spacing: -0.02em; line-height: 0.82; text-transform: uppercase; }
+
+  .t-display { font-family: var(--font-display); font-size: var(--step-display); font-weight: 700; line-height: 0.92; letter-spacing: -0.03em; }
+  .t-h2 { font-family: var(--font-display); font-size: var(--step-h2); font-weight: 700; line-height: 1.04; letter-spacing: -0.02em; }
+  .t-lead { font-size: var(--step-lead); line-height: 1.3; font-weight: 400; letter-spacing: -0.005em; }
+  .t-small { font-size: var(--step-small); line-height: 1.45; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.6em;
+    min-height: 3.25rem; padding: 0 1.6rem;
+    font-weight: 600; font-size: 0.95rem; letter-spacing: 0.01em;
+    background: var(--color-ink); color: var(--color-ground);
+    transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out), transform 160ms var(--ease-out);
+    cursor: pointer;
+  }
+  .btn:hover { background: var(--color-mint-deep); }
+  .btn:active { transform: scale(0.97); }
+  .btn-mint { background: var(--color-mint); color: var(--color-ink); }
+  .btn-mint:hover { background: var(--color-ground); color: var(--color-ink); }
+  .btn-light { background: var(--color-ground); color: var(--color-ink); }
+  .btn-light:hover { background: var(--color-mint); }
+  .btn .arrow { transition: transform 200ms var(--ease-out); }
+  .btn:hover .arrow { transform: translateX(4px); }
+
+  .link {
+    text-decoration-line: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.28em;
+    text-decoration-color: transparent;
+    transition: text-decoration-color 250ms var(--ease-out), color 250ms var(--ease-out);
+  }
+  .link:hover, .link:focus-visible { text-decoration-color: currentColor; }
+
+  /* Accordion that opens to its real height */
+  .acc-panel { display: grid; grid-template-rows: 0fr; }
+  .acc-panel > div { overflow: hidden; }
+  details[open] > .acc-panel, .is-open > .acc-panel { grid-template-rows: 1fr; }
+  details:not([open]) > .acc-panel { visibility: hidden; }
+  details summary::-webkit-details-marker { display: none; }
+  details summary { list-style: none; }
+  .acc-plus { transition: transform 300ms var(--ease-out); }
+  details[open] .acc-plus { transform: rotate(45deg); }
+}
+
+/* Entrance reveals: hidden only once JS has confirmed it runs */
+@media (prefers-reduced-motion: no-preference) {
+  html.js [data-reveal] {
+    opacity: 0;
+    transform: translateY(26px);
+    transition: opacity 900ms var(--ease-out), transform 900ms var(--ease-out);
+    transition-delay: calc(var(--i, 0) * 80ms);
+  }
+  html.js [data-reveal='fade'] { transform: none; }
+  html.js [data-reveal='clip'] {
+    opacity: 1; transform: none;
+    clip-path: inset(100% 0 0 0);
+    transition: clip-path 1200ms var(--ease-out);
+    transition-delay: calc(var(--i, 0) * 80ms);
+  }
+  html.js [data-reveal].is-in { opacity: 1; transform: none; clip-path: inset(0 0 0 0); }
+
+  /* Above-the-fold hero entrances: CSS only, so the h1 and LCP image never wait on JS */
+  [data-hero] { animation: hero-rise 900ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 80ms); }
+  [data-hero='clip'] { animation-name: hero-clip; animation-duration: 1200ms; }
+  @keyframes hero-rise { from { opacity: 0; transform: translateY(26px); } }
+  @keyframes hero-clip { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+
+  .acc-panel { transition: grid-template-rows 380ms var(--ease-out); }
+
+  .zoom-slow { animation: zoom-slow 22s var(--ease-in-out) infinite alternate; }
+  @keyframes zoom-slow { from { transform: scale(1); } to { transform: scale(1.08); } }
+
+  .marquee { animation: marquee 60s linear infinite; }
+  .marquee:hover { animation-play-state: paused; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
